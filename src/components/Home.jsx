@@ -4,7 +4,6 @@ import NavBar from "./NavBar";
 const Home = () => {
   return (
     <div>
-      <NavBar></NavBar>
       <h1>This is Home</h1>
     </div>
   );

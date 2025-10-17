@@ -2,6 +2,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import React, { useState } from "react";
 import { auth } from "./firebase/firebase.init";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { Link } from "react-router";
 
 const Register = () => {
   const [error, setError] = useState("");
@@ -11,9 +12,17 @@ const Register = () => {
     event.preventDefault();
     const email = event.target.email.value;
     const password = event.target.password.value;
+    const terms = event.target.terms.checked;
+
+    console.log(terms);
 
     setError("");
     setSuccess(false);
+
+    if (!terms) {
+      setError("Please accept our terms and conditions");
+      return;
+    }
 
     const patternPassword =
       /^(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{6,}$/;
@@ -74,7 +83,7 @@ const Register = () => {
                 </div>
                 <div>
                   <label className="label">
-                    <input type="checkbox" className="checkbox" />
+                    <input name="terms" type="checkbox" className="checkbox" />
                     Accept our Terms and Condition
                   </label>
                 </div>
@@ -90,6 +99,12 @@ const Register = () => {
               )}
               {error && <p className="text-red-500">{error}</p>}
             </form>
+            <p>
+              Already have an account?
+              <Link className="text-blue-400 underline" to="/login">
+                Log In
+              </Link>
+            </p>
           </div>
         </div>
       </div>
